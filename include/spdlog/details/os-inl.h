@@ -218,8 +218,8 @@ SPDLOG_INLINE size_t filesize(FILE *f) {
 #endif
 
 #else  // unix
-// OpenBSD and AIX doesn't compile with :: before the fileno(..)
-#if defined(__OpenBSD__) || defined(_AIX)
+// AIX doesn't compile with :: before the fileno(..)
+#if defined(_AIX)
     int fd = fileno(f);
 #else
     int fd = ::fileno(f);
